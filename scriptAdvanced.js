@@ -82,6 +82,7 @@ const data ={
   ]
 }
 
+const allEmployees = [];
 let id = 1;
 
 const bombolo = (employees) => {
@@ -93,10 +94,11 @@ const bombolo = (employees) => {
         isActive: emp.status === "ACTIVE"
     }));
 };
+allEmployees.push(bombolo);
 
 const norway = (employees) => {
     return employees.map(emp => {
-        const cistyPlat = emp.plat.replace(/\D/g, "");
+        const cistyPlat = emp.plat.replace(/\D/g, ""); // /\D/g najde všechno co není číslo, a g znamená že to najde všude
 
         return {
             id: id++,
@@ -107,3 +109,24 @@ const norway = (employees) => {
         };
     });
 };
+allEmployees.push(norway);
+
+const apollo = (employees) => {
+    const kurzy = { USD: 20, EUR: 25, CZK: 1};
+
+    return employees.map(emp => {
+        const castka = emp.finance.amount;
+        const mena = emp.finance.currency;
+
+        return {
+            id: id++,
+            fullName: emp.profile.personal_data.full_name,
+            totalSalary: amount * (rates[currency] || 1),
+            company: "Apollo Discounted",
+            isActive: true
+        };
+    });
+};
+allEmployees.push(apollo);
+
+console.log(allEmployees);
