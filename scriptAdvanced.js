@@ -93,3 +93,17 @@ const bombolo = (employees) => {
         isActive: emp.status === "ACTIVE"
     }));
 };
+
+const norway = (employees) => {
+    return employees.map(emp => {
+        const cistyPlat = emp.plat.replace(/\D/g, "");
+
+        return {
+            id: id++,
+            fullName: emp.jmeno,
+            totalSalary: Number(cistyPlat),
+            company: "Norway Legion",
+            isActive: true
+        };
+    });
+};
