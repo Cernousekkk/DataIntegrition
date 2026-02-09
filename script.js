@@ -81,3 +81,24 @@ const data ={
     { "id": 225, "profile": { "username": "katarina_k", "personal_data": { "full_name": "Katarina Kovac" } }, "finance": { "amount": 92000, "currency": "CZK" } }
   ]
 }
+
+
+const allEmployees = [];
+let id = 1;
+
+for(let i = 0; i < data.bomboloExecutive.length; i++) {
+  let bomboloEmployee = data.bomboloExecutive[i];
+
+  let newEmployeeBombolo = {
+    id: id,
+    fullName: bomboloEmployee.name.first + " " + bomboloEmployee.name.last,
+    totalSalary: bomboloEmployee.salary.fix + bomboloEmployee.salary.bonus,
+    company: "Bombolo Executive",
+    isActive: bomboloEmployee.status === "ACTIVE"
+  };
+
+  allEmployees.push(newEmployeeBombolo);
+  id++
+}
+
+
