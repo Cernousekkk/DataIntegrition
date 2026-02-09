@@ -124,3 +124,34 @@ for (let i = 0; i < data.norwayLegion.length; i++) {
   allEmployees.push(newEmployeeNorway);
   id++
 }
+
+for(let i = 0; i < data.apolloDiscounted.length; i++) {
+  let apolloEmployee = data.apolloDiscounted[i]
+
+  let penize = apolloEmployee.finance.amount;
+  let mena = apolloEmployee.finance.currency;
+  let koruny = 0;
+
+  if (mena === "USD") {
+    koruny = penize * 20;
+  }
+  else if (mena === "EUR") {
+    koruny = penize * 25;
+  }
+  else {
+    koruny = penize;
+  }
+
+  let newApolloEmployee = {
+    id: id,
+    fullName: apolloEmployee.profile.personal_data.full_name,
+    totalSalary: koruny,
+    company: "Apollo Discounted",
+    isActive: true
+  };
+
+  allEmployees.push(newApolloEmployee);
+  id++
+}
+
+console.log(allEmployees);
