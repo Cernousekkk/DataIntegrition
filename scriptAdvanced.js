@@ -82,7 +82,6 @@ const data ={
   ]
 }
 
-const allEmployees = [];
 let id = 1;
 
 const bombolo = (employees) => {
@@ -94,7 +93,6 @@ const bombolo = (employees) => {
         isActive: emp.status === "ACTIVE"
     }));
 };
-allEmployees.push(bombolo);
 
 const norway = (employees) => {
     return employees.map(emp => {
@@ -109,7 +107,6 @@ const norway = (employees) => {
         };
     });
 };
-allEmployees.push(norway);
 
 const apollo = (employees) => {
     const kurzy = { USD: 20, EUR: 25, CZK: 1};
@@ -127,6 +124,11 @@ const apollo = (employees) => {
         };
     });
 };
-allEmployees.push(apollo);
 
-console.log(allEmployees);
+const allEmployees = [
+    ...bombolo(data.bomboloExecutive), // ... rozbaluje pole
+    ...norway(data.norwayLegion),
+    ...apollo(data.apolloDiscounted)
+];
+
+console.table(allEmployees);
