@@ -101,4 +101,26 @@ for(let i = 0; i < data.bomboloExecutive.length; i++) {
   id++
 }
 
+for (let i = 0; i < data.norwayLegion.length; i++) {
+  let norwayEmployee = data.norwayLegion[i];
 
+  let stringPlat = norwayEmployee.plat;
+  let intPlat = "";
+
+  for(let j = 0; j < stringPlat.length; j++) {
+    if(stringPlat[j] >= "0" && stringPlat[j] <= "9") {
+      intPlat = intPlat + stringPlat[j];
+    }
+  }
+
+  let newEmployeeNorway = {
+    id: id,
+    fullName: norwayEmployee.jmeno,
+    totalSalary: Number(intPlat),
+    company: "Norway Legion",
+    isActive: true
+  };
+
+  allEmployees.push(newEmployeeNorway);
+  id++
+}
